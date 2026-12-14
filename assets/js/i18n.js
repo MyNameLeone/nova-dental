@@ -19,7 +19,7 @@ window.I18N = {
   'hero.t1': { ru: 'Улыбка,', en: 'A smile' },
   'hero.t2': { ru: 'которую хочется', en: 'you can’t stop' },
   'hero.t3': { ru: 'показывать', en: 'showing off' },
-  'hero.lead': { ru: 'Лечим без боли и страха: 3D-диагностика, микроскоп, импланты с пожизненной гарантией и честные цены, которые вы видите заранее.', en: 'Painless, fear-free care: 3D diagnostics, microscope dentistry, implants with a lifetime warranty and honest prices you see upfront.' },
+  'hero.lead': { ru: 'Лечим без боли: 3D-диагностика, импланты с пожизненной гарантией и честные цены.', en: 'Painless care: 3D diagnostics, lifetime-warranty implants and honest prices.' },
   'hero.cta2': { ru: 'Найти, что болит', en: 'Find what hurts' },
   'hero.next': { ru: 'Ближайшее окно:', en: 'Next free slot:' },
   'hero.rating': { ru: 'рейтинг пациентов', en: 'patient rating' },
