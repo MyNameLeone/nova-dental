@@ -718,3 +718,7 @@ h1, h2, h3{ overflow-wrap:break-word; }
 .tm-foot small{ flex:1 1 180px; min-width:0; }
 .tm-foot .btn{ flex:none; }
 @media (max-width:760px){ .tm-foot .btn{ width:100%; } }
+
+/* hero background reaches the top edge (behind the sticky header) */
+main::before{ top:-160px; }
+main > section:first-child > .aurora{ top:-160px; }
