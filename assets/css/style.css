@@ -722,3 +722,25 @@ h1, h2, h3{ overflow-wrap:break-word; }
 /* hero background reaches the top edge (behind the sticky header) */
 main::before{ top:-160px; }
 main > section:first-child > .aurora{ top:-160px; }
+
+/* tooth map: multiple teeth, colour per symptom, side labels */
+.tooth.sel path{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.8; }
+.tooth.has path{ fill:var(--tc); stroke:color-mix(in srgb,var(--tc) 70%,var(--ink)); }
+.tooth.cur path{ stroke:var(--ink); stroke-width:2.6; }
+.tooth.cur{ transform:scale(1.14); }
+.tooth.sel text{ fill:var(--ink); font-weight:800; }
+.tm-side .sd{ font:700 12px var(--font-d); letter-spacing:.14em; fill:var(--ink-2); }
+.tm-side .sd2{ font:500 10.5px var(--font); fill:var(--muted); }
+.chip .dot, .tm-pick .dot{ width:9px; height:9px; border-radius:50%; background:var(--tc); flex:none; }
+.chip:disabled{ opacity:.45; cursor:not-allowed; }
+.chip:disabled:hover{ border-color:var(--line); }
+.tm-picks{ display:flex; flex-wrap:wrap; gap:8px; }
+.tm-pick{ display:inline-flex; align-items:center; gap:7px; padding:6px 6px 6px 12px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); font-size:.85rem; cursor:pointer; transition:.2s; max-width:100%; }
+.tm-pick:hover{ border-color:var(--tc); }
+.tm-pick.on{ border-color:var(--ink); box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 35%,transparent); }
+.tm-pick .nm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.tm-pick .nm.muted{ color:var(--muted); }
+.tm-pick .x{ display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--bg-2); color:var(--muted); flex:none; }
+.tm-pick .x:hover{ background:var(--ink); color:var(--bg); }
+.tm-pick .x svg{ width:14px; height:14px; }
+.tm-hint{ display:block; margin-top:8px; color:var(--muted); font-size:.8rem; }

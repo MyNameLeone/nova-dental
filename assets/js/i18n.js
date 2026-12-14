@@ -60,7 +60,7 @@ window.I18N = {
   // tooth map
   'tm.eyebrow': { ru: 'Интерактивная карта зубов', en: 'Interactive tooth map' },
   'tm.title': { ru: 'Покажите, где беспокоит', en: 'Show us where it bothers you' },
-  'tm.lead': { ru: 'Нажмите на зуб и выберите симптом — подскажем, какая услуга нужна, и запишем к нужному врачу.', en: 'Tap a tooth and pick a symptom — we’ll suggest the right service and book you with the right doctor.' },
+  'tm.lead': { ru: 'Отметьте один или несколько зубов и для каждого выберите, что беспокоит — подскажем нужные услуги и запишем к врачу.', en: 'Mark one or several teeth and pick what bothers each one — we’ll suggest the right services and book you with a doctor.' },
   'tm.none': { ru: 'Зуб не выбран', en: 'No tooth selected' },
   'tm.tooth': { ru: 'Зуб', en: 'Tooth' },
   'tm.upper': { ru: 'Верхняя челюсть', en: 'Upper jaw' },
@@ -68,9 +68,18 @@ window.I18N = {
   'tm.ask': { ru: 'Что беспокоит?', en: 'What’s the problem?' },
   'tm.reco': { ru: 'Рекомендуем', en: 'We recommend' },
   'tm.pick': { ru: 'Выберите зуб на схеме слева и симптом — здесь появятся рекомендации.', en: 'Pick a tooth on the chart and a symptom — recommendations will appear here.' },
-  'tm.pickSym': { ru: 'Теперь выберите симптом выше.', en: 'Now pick a symptom above.' },
+  'tm.pickSym': { ru: 'Выберите симптом для выбранного зуба.', en: 'Pick a symptom for the selected tooth.' },
   'tm.note': { ru: 'Это подсказка, а не диагноз. Точный план врач составит на консультации.', en: 'This is a hint, not a diagnosis. Your doctor will make the exact plan at the consultation.' },
   'tm.reset': { ru: 'Сбросить', en: 'Reset' },
+  'tm.right': { ru: 'Правая', en: 'Right' },
+  'tm.left': { ru: 'Левая', en: 'Left' },
+  'tm.side': { ru: 'сторона пациента', en: 'patient side' },
+  'tm.teeth': { ru: 'Зубы', en: 'Teeth' },
+  'tm.picked': { ru: 'Выбранные зубы', en: 'Selected teeth' },
+  'tm.addMore': { ru: 'Нажмите другой зуб на схеме, чтобы добавить его. Повторное нажатие убирает зуб.', en: 'Tap another tooth on the chart to add it. Tap it again to remove it.' },
+  'tm.askTooth': { ru: 'Что беспокоит зуб', en: 'What bothers tooth' },
+  'tm.noSym': { ru: 'симптом?', en: 'symptom?' },
+  'tm.remove': { ru: 'Убрать зуб', en: 'Remove tooth' },
 
   // before/after
   'ba.eyebrow': { ru: 'До / После', en: 'Before / After' },

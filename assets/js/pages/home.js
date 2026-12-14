@@ -1,7 +1,9 @@
 /* Home page */
 window.PAGE = (function () {
   const N = window.NOVA;
-  let A, tooth = null, sym = null;
+  let A, cur = null;
+  const picks = new Map(); // tooth number -> symptom id | null
+  const SYM_COLOR = { pain: '#ef4444', sens: '#38bdf8', chip: '#f59e0b', miss: '#94a3b8', color: '#c084fc', crook: '#818cf8', gum: '#f472b6', wisdom: '#22c55e' };
 
   const TYPES = {
     ru: ['Центральный резец', 'Боковой резец', 'Клык', 'Премоляр', 'Премоляр', 'Моляр', 'Моляр', 'Зуб мудрости'],
@@ -35,38 +37,68 @@ window.PAGE = (function () {
     arch(true); arch(false);
     parts.push(`<text x="260" y="228" text-anchor="middle" style="font:600 11px var(--font-d);letter-spacing:.2em;fill:var(--muted)" id="jawU"></text>`);
     parts.push(`<text x="260" y="250" text-anchor="middle" style="font:600 11px var(--font-d);letter-spacing:.2em;fill:var(--muted)" id="jawL"></text>`);
+    parts.push('<g class="tm-side"><text x="6" y="18" text-anchor="start" class="sd" id="jawR"></text><text x="6" y="34" text-anchor="start" class="sd2" id="jawR2"></text><text x="514" y="18" text-anchor="end" class="sd" id="jawLft"></text><text x="514" y="34" text-anchor="end" class="sd2" id="jawLft2"></text></g>');
     svg.innerHTML = parts.join('');
     svg.querySelectorAll('.tooth').forEach(g => {
-      const pick = () => { tooth = +g.dataset.n; svg.querySelectorAll('.tooth').forEach(x => x.classList.toggle('sel', x === g)); panel(); };
+      const pick = () => { toggleTooth(+g.dataset.n); panel(); };
       g.addEventListener('click', pick);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
   }
 
+  function toggleTooth(n) {
+    if (!picks.has(n)) { picks.set(n, null); cur = n; }
+    else if (cur === n) { picks.delete(n); cur = picks.size ? [...picks.keys()].pop() : null; }
+    else cur = n;
+  }
+
+  function paintTeeth() {
+    document.querySelectorAll('#jaw .tooth').forEach(g => {
+      const n = +g.dataset.n, s = picks.get(n);
+      g.classList.toggle('sel', picks.has(n));
+      g.classList.toggle('cur', n === cur);
+      g.classList.toggle('has', !!s);
+      if (s) g.style.setProperty('--tc', SYM_COLOR[s]); else g.style.removeProperty('--tc');
+      g.setAttribute('aria-pressed', picks.has(n) ? 'true' : 'false');
+    });
+  }
+
   function panel() {
+    paintTeeth();
     const { t, L, ic, money, svcById, lang } = A;
     const p = document.getElementById('tmPanel');
-    const type = tooth ? TYPES[lang()][(tooth % 10) - 1] : '';
-    const jaw = tooth ? (tooth < 30 ? t('tm.upper') : t('tm.lower')) : '';
-    let reco = '';
-    if (tooth && sym) {
-      const s = N.SYMPTOMS.find(x => x.id === sym);
-      reco = s.reco.map(id => { const v = svcById(id); return `<a href="booking.html?service=${id}&tooth=${tooth}"><span><b>${L(v, 0)}</b><br><small>${v.from ? t('from') + ' ' : ''}${money(v.price)} · ${v.dur} ${t('min')}</small></span>${ic('arrow-right')}</a>`; }).join('');
-    }
+    const symOf = id => N.SYMPTOMS.find(x => x.id === id);
+    const type = cur ? TYPES[lang()][(cur % 10) - 1] : '';
+    const jaw = cur ? (cur < 30 ? t('tm.upper') : t('tm.lower')) : '';
+    const curSym = cur ? picks.get(cur) : null;
+    // aggregate recommendations across all teeth with a symptom
+    const marked = [...picks].filter(([, v]) => v);
+    const bySvc = new Map();
+    marked.forEach(([n, sid]) => symOf(sid).reco.forEach(id => { if (!bySvc.has(id)) bySvc.set(id, []); bySvc.get(id).push(n); }));
+    const teethParam = marked.map(([n, sid]) => `${n}-${sid}`).join(',');
+    const reco = [...bySvc].map(([id, teeth]) => { const v = svcById(id); return `<a href="booking.html?service=${id}&tooth=${teethParam}"><span><b>${L(v, 0)}</b><br><small>${v.from ? t('from') + ' ' : ''}${money(v.price)} · ${v.dur} ${t('min')} · ${teeth.length > 1 ? t('tm.teeth') : t('tm.tooth')} ${teeth.join(', ')}</small></span>${ic('arrow-right')}</a>`; }).join('');
+    const list = [...picks].map(([n, sid]) => { const sy = sid && symOf(sid); return `<span class="tm-pick ${n === cur ? 'on' : ''}" data-n="${n}" role="button" tabindex="0" style="--tc:${sid ? SYM_COLOR[sid] : 'var(--line)'}"><i class="dot"></i><b>${n}</b>${sy ? `<span class="nm">${L(sy)}</span>` : `<span class="nm muted">${t('tm.noSym')}</span>`}<button class="x" data-del="${n}" aria-label="${t('tm.remove')} ${n}">${ic('x')}</button></span>`; }).join('');
     p.innerHTML = `
-      <span class="eyebrow">${tooth ? `${t('tm.tooth')} ${tooth}` : t('tm.none')}</span>
-      <div class="sel-label">${tooth ? type : '—'}${tooth ? `<div style="font:500 .9rem var(--font);color:var(--muted);margin-top:6px">${jaw}</div>` : ''}</div>
-      <div><div style="font-weight:700;margin-bottom:10px">${t('tm.ask')}</div>
-        <div class="chips">${N.SYMPTOMS.map(s => `<button class="chip ${sym === s.id ? 'on' : ''}" data-s="${s.id}">${ic(s.icon)}${L(s)}</button>`).join('')}</div></div>
+      <span class="eyebrow">${cur ? `${t('tm.tooth')} ${cur}` : t('tm.none')}</span>
+      <div class="sel-label">${cur ? type : '—'}${cur ? `<div style="font:500 .9rem var(--font);color:var(--muted);margin-top:6px">${jaw}</div>` : ''}</div>
+      ${picks.size ? `<div><div style="font-weight:700;margin-bottom:10px">${t('tm.picked')} · ${picks.size}</div><div class="tm-picks">${list}</div><small class="tm-hint">${t('tm.addMore')}</small></div>` : ''}
+      <div><div style="font-weight:700;margin-bottom:10px">${cur ? `${t('tm.askTooth')} ${cur}?` : t('tm.ask')}</div>
+        <div class="chips">${N.SYMPTOMS.map(s => `<button class="chip ${curSym === s.id ? 'on' : ''}" data-s="${s.id}" style="--tc:${SYM_COLOR[s.id]}" ${cur ? '' : 'disabled'}><i class="dot"></i>${ic(s.icon)}${L(s)}</button>`).join('')}</div></div>
       <div><div style="font-weight:700;margin-bottom:10px">${t('tm.reco')}</div>
-        <div class="reco">${reco || `<div class="empty">${tooth ? t('tm.pickSym') : t('tm.pick')}</div>`}</div></div>
+        <div class="reco">${reco || `<div class="empty">${picks.size ? t('tm.pickSym') : t('tm.pick')}</div>`}</div></div>
       <div class="tm-foot">
         <small style="color:var(--muted)">${t('tm.note')}</small>
-        ${tooth || sym ? `<button class="btn btn-ghost btn-sm" id="tmReset">${ic('rotate-ccw')}${t('tm.reset')}</button>` : ''}
+        ${picks.size ? `<button class="btn btn-ghost btn-sm" id="tmReset">${ic('rotate-ccw')}${t('tm.reset')}</button>` : ''}
       </div>`;
-    p.querySelectorAll('.chip').forEach(c => c.onclick = () => { sym = c.dataset.s; panel(); });
+    p.querySelectorAll('.chips .chip').forEach(c => c.onclick = () => { if (!cur) return; picks.set(cur, picks.get(cur) === c.dataset.s ? null : c.dataset.s); panel(); });
+    p.querySelectorAll('.tm-pick').forEach(el => {
+      const go = () => { cur = +el.dataset.n; panel(); };
+      el.onclick = e => { if (e.target.closest('.x')) return; go(); };
+      el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    });
+    p.querySelectorAll('[data-del]').forEach(b => b.onclick = e => { e.stopPropagation(); const n = +b.dataset.del; picks.delete(n); if (cur === n) cur = picks.size ? [...picks.keys()].pop() : null; panel(); });
     const r = document.getElementById('tmReset');
-    if (r) r.onclick = () => { tooth = null; sym = null; document.querySelectorAll('.tooth').forEach(x => x.classList.remove('sel')); panel(); };
+    if (r) r.onclick = () => { picks.clear(); cur = null; panel(); };
     A.icons();
   }
 
@@ -125,6 +157,10 @@ window.PAGE = (function () {
       document.getElementById('ctaWa').href = A.waLink(A.lang() === 'ru' ? 'Здравствуйте! Хочу записаться на консультацию.' : 'Hello! I’d like to book a consultation.');
       document.getElementById('jawU').textContent = t('tm.upper').toUpperCase();
       document.getElementById('jawL').textContent = t('tm.lower').toUpperCase();
+      document.getElementById('jawR').textContent = '← ' + t('tm.right').toUpperCase();
+      document.getElementById('jawLft').textContent = t('tm.left').toUpperCase() + ' →';
+      document.getElementById('jawR2').textContent = t('tm.side');
+      document.getElementById('jawLft2').textContent = t('tm.side');
       panel();
       A.spotlight();
     }
