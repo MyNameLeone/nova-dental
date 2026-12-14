@@ -15,7 +15,7 @@ window.I18N = {
   'a11y.off': { ru: 'Крупный шрифт выключен', en: 'Large text off' },
 
   // hero
-  'hero.eyebrow': { ru: 'Цифровая стоматология · Подгорица', en: 'Digital dentistry · Podgorica' },
+  'hero.eyebrow': { ru: 'Будва', en: 'Budva' },
   'hero.t1': { ru: 'Улыбка,', en: 'A smile' },
   'hero.t2': { ru: 'которую хочется', en: 'you can’t stop' },
   'hero.t3': { ru: 'показывать', en: 'showing off' },

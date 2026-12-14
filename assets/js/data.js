@@ -7,13 +7,13 @@
 
   const CLINIC = {
     name: 'NOVA Dental',
-    phone: '+382 20 000 000',          // ← замените на реальный номер
-    phoneRaw: '+38220000000',
+    phone: '+382 33 000 000',          // ← замените на реальный номер
+    phoneRaw: '+38233000000',
     whatsapp: '38267000000',          // номер WhatsApp без +
     telegram: 'novadental',           // username в Telegram
     email: 'hello@novadental.me',
-    address: { ru: 'Подгорица, ул. Примерная, 10', en: '10 Example St, Podgorica' },
-    map: { lat: 42.4411, lon: 19.2636 },
+    address: { ru: 'Будва, ул. Примерная, 10', en: '10 Example St, Budva' },
+    map: { lat: 42.2864, lon: 18.8400 },
     // 0 = Sunday ... 6 = Saturday; [open, close] in hours
     hours: { 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [10, 16], 0: null },
     slotMinutes: 30,
