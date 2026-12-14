@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Врачи — NOVA Dental</title>
+<meta name="description" content="Команда врачей NOVA Dental и их ближайшее свободное время.">
+<meta name="theme-color" content="#10b294">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="doctors">
+<div id="announce"></div>
+<div id="header"></div>
+<main>
+  <section class="page-hero">
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="crumbs reveal"><a href="index.html" data-i18n="nav.home"></a><span>/</span><span data-i18n="nav.doctors"></span></div>
+      <h1><span data-split="now" data-i18n="dp.title1"></span> <span class="grad" data-split="now" data-delay=".15" data-i18n="dp.title2"></span></h1>
+      <p class="lead reveal" data-i18n="dp.lead"></p>
+    </div>
+  </section>
+  <section style="padding-top:10px">
+    <div class="container">
+      <div class="filters">
+        <span style="font-weight:700" data-i18n="dp.filter"></span>
+        <div class="chips" id="docFilter"></div>
+      </div>
+      <div class="docs" id="docs"></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow" data-i18n="dp.why"></span></div></div>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)" data-stagger>
+        <div class="stat card spot"><div class="svc-ic" style="margin-bottom:22px"><i data-lucide="graduation-cap"></i></div><h3 data-i18n="dp.why1"></h3><p style="color:var(--muted)" data-i18n="dp.why1d"></p></div>
+        <div class="stat card spot"><div class="svc-ic" style="margin-bottom:22px"><i data-lucide="users"></i></div><h3 data-i18n="dp.why2"></h3><p style="color:var(--muted)" data-i18n="dp.why2d"></p></div>
+        <div class="stat card spot"><div class="svc-ic" style="margin-bottom:22px"><i data-lucide="languages"></i></div><h3 data-i18n="dp.why3"></h3><p style="color:var(--muted)" data-i18n="dp.why3d"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/pages/doctors.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

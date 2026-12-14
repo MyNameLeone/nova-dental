@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA Dental — цифровая стоматология в Подгорице</title>
+<meta name="description" content="NOVA Dental: лечение без боли, 3D-диагностика, импланты Straumann, отбеливание и онлайн-запись. RU / EN.">
+<meta name="theme-color" content="#10b294">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<div id="announce"></div>
+<div id="header"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow"></span>
+        <h1>
+          <span class="row" data-split="now" data-i18n="hero.t1"></span>
+          <span class="row grad" data-split="now" data-delay=".15" data-i18n="hero.t2"></span>
+          <span class="row" data-split="now" data-delay=".3" data-i18n="hero.t3"></span>
+        </h1>
+        <p class="lead reveal" data-i18n="hero.lead"></p>
+        <div class="hero-cta reveal" data-delay=".1">
+          <a href="booking.html" class="btn btn-accent"><span data-i18n="nav.book"></span><span class="arr"><i data-lucide="arrow-up-right"></i></span></a>
+          <a href="#toothmap" class="btn btn-ghost"><i data-lucide="scan-line"></i><span data-i18n="hero.cta2"></span></a>
+        </div>
+        <a href="booking.html" class="slot-pill reveal" data-delay=".2" id="nextSlot"><span class="pulse"></span><span data-i18n="hero.next"></span> <b id="nextSlotTxt">…</b></a>
+      </div>
+      <div class="hero-visual reveal" data-delay=".2">
+        <div class="hero-photo"><img id="heroImg" alt="" data-parallax=".12" onerror="this.parentElement.classList.add('img-fallback')"></div>
+        <div class="float-card fc-1"><span class="ic"><i data-lucide="star"></i></span><div><b>4.9 / 5</b><span data-i18n="hero.rating"></span></div></div>
+        <div class="float-card fc-2"><span class="ic" style="background:var(--violet);color:#fff"><i data-lucide="shield-check"></i></span><div><b data-i18n="hero.warranty"></b><span data-i18n="hero.warranty2"></span> ∞</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <!-- STATS -->
+  <section style="padding-bottom:0">
+    <div class="container stats" data-stagger>
+      <div class="stat"><b data-count="12" data-suffix="+">12+</b><span data-i18n="st.1"></span></div>
+      <div class="stat"><b data-count="18000" data-suffix="+">18 000+</b><span data-i18n="st.2"></span></div>
+      <div class="stat"><b data-count="2500" data-suffix="+">2 500+</b><span data-i18n="st.3"></span></div>
+      <div class="stat"><b data-count="4.9" data-dec="1">4.9</b><span data-i18n="st.4"></span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES BENTO -->
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow" data-i18n="svc.eyebrow"></span><h2 data-split data-i18n="svc.title"></h2></div>
+        <div><p class="reveal" data-i18n="svc.lead"></p><a href="services.html" class="btn btn-ghost btn-sm reveal" style="margin-top:18px"><span data-i18n="svc.all"></span><i data-lucide="arrow-right"></i></a></div>
+      </div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS (pinned horizontal scroll) -->
+  <section class="hscroll" style="padding-top:40px">
+    <div class="container sec-head" style="margin-bottom:40px">
+      <div><span class="eyebrow" data-i18n="pr.eyebrow"></span><h2 data-split data-i18n="pr.title"></h2></div>
+    </div>
+    <div class="h-track">
+      <article class="card step"><div class="step-ic"><i data-lucide="calendar-check"></i></div><div><div class="num">01</div><h3 data-i18n="pr.1t"></h3><p data-i18n="pr.1d"></p></div></article>
+      <article class="card step dark"><div class="step-ic"><i data-lucide="scan-face"></i></div><div><div class="num">02</div><h3 data-i18n="pr.2t"></h3><p data-i18n="pr.2d"></p></div></article>
+      <article class="card step acc"><div class="step-ic"><i data-lucide="file-check-2"></i></div><div><div class="num">03</div><h3 data-i18n="pr.3t"></h3><p data-i18n="pr.3d"></p></div></article>
+      <article class="card step"><div class="step-ic"><i data-lucide="badge-check"></i></div><div><div class="num">04</div><h3 data-i18n="pr.4t"></h3><p data-i18n="pr.4d"></p></div></article>
+      <article class="card step" style="background:none;border:0;width:min(200px,40vw)"></article>
+    </div>
+  </section>
+
+  <!-- TOOTH MAP -->
+  <section id="toothmap">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow" data-i18n="tm.eyebrow"></span><h2 data-split data-i18n="tm.title"></h2></div>
+        <p class="reveal" data-i18n="tm.lead"></p>
+      </div>
+      <div class="tm-wrap">
+        <div class="card tm-stage reveal">
+          <svg class="tm-svg" id="jaw" viewBox="0 0 520 470" role="group" aria-label="Tooth map"></svg>
+        </div>
+        <div class="card tm-panel reveal" data-delay=".1" id="tmPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow" data-i18n="ba.eyebrow"></span><h2 data-split data-i18n="ba.title"></h2></div>
+        <p class="reveal" data-i18n="ba.lead"></p>
+      </div>
+      <div class="ba reveal" id="ba">
+        <div class="ba-img ba-after"><img id="baA" alt="" onerror="this.parentElement.classList.add('img-fallback')"></div>
+        <div class="ba-img ba-before"><img id="baB" alt="" onerror="this.parentElement.classList.add('img-fallback')"></div>
+        <span class="ba-tag l" data-i18n="ba.before"></span><span class="ba-tag r" data-i18n="ba.after"></span>
+        <div class="ba-handle"><span><i data-lucide="move-horizontal"></i></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Before/after">
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow" data-i18n="gl.eyebrow"></span><h2 data-split data-i18n="gl.title"></h2></div></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="padding-top:0;overflow:hidden">
+    <div class="container sec-head"><div><span class="eyebrow" data-i18n="rv.eyebrow"></span><h2 data-split data-i18n="rv.title"></h2></div></div>
+    <div class="reviews" id="reviews"></div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <h2 data-i18n="cta.title"></h2>
+        <p class="lead" data-i18n="cta.lead"></p>
+        <div class="cta-row">
+          <a href="booking.html" class="btn btn-accent"><span data-i18n="nav.book"></span><span class="arr"><i data-lucide="arrow-up-right"></i></span></a>
+          <a href="#" id="ctaWa" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="message-circle"></i><span data-i18n="cta.write"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/pages/home.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
