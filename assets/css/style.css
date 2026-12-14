@@ -725,7 +725,7 @@ main > section:first-child > .aurora{ top:-160px; }
 
 /* tooth map: multiple teeth, colour per symptom, side labels */
 .tooth.sel path{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.8; }
-.tooth.has path{ fill:var(--tc); stroke:color-mix(in srgb,var(--tc) 70%,var(--ink)); }
+.tooth.has path{ fill:var(--tc); stroke:color-mix(in srgb,var(--ts) 70%,var(--ink)); }
 .tooth.cur path{ stroke:var(--ink); stroke-width:2.6; }
 .tooth.cur{ transform:scale(1.14); }
 .tooth.sel text{ fill:var(--ink); font-weight:800; }
@@ -738,9 +738,14 @@ main > section:first-child > .aurora{ top:-160px; }
 .tm-pick{ display:inline-flex; align-items:center; gap:7px; padding:6px 6px 6px 12px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); font-size:.85rem; cursor:pointer; transition:.2s; max-width:100%; }
 .tm-pick:hover{ border-color:var(--tc); }
 .tm-pick.on{ border-color:var(--ink); box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 35%,transparent); }
-.tm-pick .nm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.tm-pick .nm{ min-width:0; line-height:1.25; }
+.tm-pick .dot + .dot{ margin-left:-11px; box-shadow:0 0 0 2px var(--surface); }
 .tm-pick .nm.muted{ color:var(--muted); }
 .tm-pick .x{ display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--bg-2); color:var(--muted); flex:none; }
 .tm-pick .x:hover{ background:var(--ink); color:var(--bg); }
 .tm-pick .x svg{ width:14px; height:14px; }
 .tm-hint{ display:block; margin-top:8px; color:var(--muted); font-size:.8rem; }
+/* tooth numbers sit inside each tooth */
+.tooth text{ font:800 8.5px var(--font); fill:var(--ink-2); }
+.tooth.sel text{ fill:var(--ink); }
+.tooth.has text{ fill:#0b1416; }

@@ -255,7 +255,7 @@ window.PAGE = (function () {
       if (p.get('service') && A.svcById(p.get('service'))) S.service = p.get('service');
       if (p.get('doctor') && A.docById(p.get('doctor'))) S.doctor = p.get('doctor');
       if (S.service && S.doctor && !A.docById(S.doctor).services.includes(S.service)) S.doctor = null;
-      if (p.get('tooth')) { const items = p.get('tooth').split(',').slice(0, 32).map(x => { const [n, sid] = x.split('-'); const num = (n || '').replace(/\D/g, '').slice(0, 2); const sy = sid && window.NOVA.SYMPTOMS.find(y => y.id === sid); return num ? (sy ? `${num} (${A.L(sy).toLowerCase()})` : num) : ''; }).filter(Boolean); if (items.length) S.tooth = items.join(', '); }
+      if (p.get('tooth')) { const items = p.get('tooth').split(',').slice(0, 32).map(x => { const [n, sids] = x.split('-'); const num = (n || '').replace(/\D/g, '').slice(0, 2); const names = (sids || '').split('.').map(id => window.NOVA.SYMPTOMS.find(y => y.id === id)).filter(Boolean).map(y => A.L(y).toLowerCase()); return num ? (names.length ? `${num} (${names.join(', ')})` : num) : ''; }).filter(Boolean); if (items.length) S.tooth = items.join(', '); }
       if (p.get('plan')) { S.plan = p.get('plan').split(',').map(x => { const [id, n] = x.split(':'); const s = A.svcById(id); return s ? `${A.L(s, 0)}×${+n || 1}` : ''; }).filter(Boolean).join(', '); }
       if (S.tooth) S.comment = `${A.t('bk.tooth')} ${S.tooth}`;
       if (S.plan) S.comment = (S.comment ? S.comment + '. ' : '') + `${A.t('bk.plan')}: ${S.plan}`;

@@ -2,7 +2,7 @@
 window.PAGE = (function () {
   const N = window.NOVA;
   let A, cur = null;
-  const picks = new Map(); // tooth number -> symptom id | null
+  const picks = new Map(); // tooth number -> Set of symptom ids
   const SYM_COLOR = { pain: '#ef4444', sens: '#38bdf8', chip: '#f59e0b', miss: '#94a3b8', color: '#c084fc', crook: '#818cf8', gum: '#f472b6', wisdom: '#22c55e' };
 
   const TYPES = {
@@ -28,10 +28,9 @@ window.PAGE = (function () {
         const x = cx + rx * Math.cos(a), y = upper ? cy - ry * Math.sin(a) : cy + ry * Math.sin(a);
         const rot = upper ? 90 - a * 180 / Math.PI : a * 180 / Math.PI - 90;
         const [tw, th] = SIZE[(n % 10) - 1];
-        const lx = cx + (rx - 42) * Math.cos(a), ly = upper ? cy - (ry - 42) * Math.sin(a) : cy + (ry - 42) * Math.sin(a);
         const r = Math.min(7, tw / 2.4);
         const d = `M${-tw / 2 + r},${-th / 2} h${tw - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${th - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(tw - 2 * r)} a${r},${r} 0 0 1 ${-r},${-r} v${-(th - 2 * r)} a${r},${r} 0 0 1 ${r},${-r}z`;
-        parts.push(`<g class="tooth" data-n="${n}" tabindex="0" role="button" aria-label="${n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="transparent"/><path d="${d}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"/><text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle">${n}</text></g>`);
+        parts.push(`<g class="tooth" data-n="${n}" tabindex="0" role="button" aria-label="${n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="transparent"/><path d="${d}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"/><text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle">${n}</text></g>`);
       });
     };
     arch(true); arch(false);
@@ -47,18 +46,28 @@ window.PAGE = (function () {
   }
 
   function toggleTooth(n) {
-    if (!picks.has(n)) { picks.set(n, null); cur = n; }
+    if (!picks.has(n)) { picks.set(n, new Set()); cur = n; }
     else if (cur === n) { picks.delete(n); cur = picks.size ? [...picks.keys()].pop() : null; }
     else cur = n;
   }
 
   function paintTeeth() {
+    const svg = document.getElementById('jaw');
+    let defs = svg.querySelector('defs');
+    if (!defs) { defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs'); svg.prepend(defs); }
     document.querySelectorAll('#jaw .tooth').forEach(g => {
-      const n = +g.dataset.n, s = picks.get(n);
+      const n = +g.dataset.n, set = picks.get(n), ids = set ? [...set] : [];
       g.classList.toggle('sel', picks.has(n));
       g.classList.toggle('cur', n === cur);
-      g.classList.toggle('has', !!s);
-      if (s) g.style.setProperty('--tc', SYM_COLOR[s]); else g.style.removeProperty('--tc');
+      g.classList.toggle('has', ids.length > 0);
+      let def = defs.querySelector('#tg' + n);
+      if (ids.length > 1) {
+        // striped fill: one band per symptom
+        if (!def) { def = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient'); def.id = 'tg' + n; def.setAttribute('x2', '1'); def.setAttribute('y2', '1'); defs.appendChild(def); }
+        def.innerHTML = ids.map((id, i) => `<stop offset="${i / ids.length}" stop-color="${SYM_COLOR[id]}"/><stop offset="${(i + 1) / ids.length}" stop-color="${SYM_COLOR[id]}"/>`).join('');
+        g.style.setProperty('--tc', `url(#tg${n})`); g.style.setProperty('--ts', SYM_COLOR[ids[0]]);
+      } else if (ids.length) { if (def) def.remove(); g.style.setProperty('--tc', SYM_COLOR[ids[0]]); g.style.setProperty('--ts', SYM_COLOR[ids[0]]); }
+      else { if (def) def.remove(); g.style.removeProperty('--tc'); g.style.removeProperty('--ts'); }
       g.setAttribute('aria-pressed', picks.has(n) ? 'true' : 'false');
     });
   }
@@ -70,27 +79,27 @@ window.PAGE = (function () {
     const symOf = id => N.SYMPTOMS.find(x => x.id === id);
     const type = cur ? TYPES[lang()][(cur % 10) - 1] : '';
     const jaw = cur ? (cur < 30 ? t('tm.upper') : t('tm.lower')) : '';
-    const curSym = cur ? picks.get(cur) : null;
+    const curSym = cur ? picks.get(cur) : new Set();
     // aggregate recommendations across all teeth with a symptom
-    const marked = [...picks].filter(([, v]) => v);
+    const marked = [...picks].filter(([, v]) => v.size);
     const bySvc = new Map();
-    marked.forEach(([n, sid]) => symOf(sid).reco.forEach(id => { if (!bySvc.has(id)) bySvc.set(id, []); bySvc.get(id).push(n); }));
-    const teethParam = marked.map(([n, sid]) => `${n}-${sid}`).join(',');
+    marked.forEach(([n, set]) => set.forEach(sid => symOf(sid).reco.forEach(id => { if (!bySvc.has(id)) bySvc.set(id, []); if (!bySvc.get(id).includes(n)) bySvc.get(id).push(n); })));
+    const teethParam = marked.map(([n, set]) => `${n}-${[...set].join('.')}`).join(',');
     const reco = [...bySvc].map(([id, teeth]) => { const v = svcById(id); return `<a href="booking.html?service=${id}&tooth=${teethParam}"><span><b>${L(v, 0)}</b><br><small>${v.from ? t('from') + ' ' : ''}${money(v.price)} · ${v.dur} ${t('min')} · ${teeth.length > 1 ? t('tm.teeth') : t('tm.tooth')} ${teeth.join(', ')}</small></span>${ic('arrow-right')}</a>`; }).join('');
-    const list = [...picks].map(([n, sid]) => { const sy = sid && symOf(sid); return `<span class="tm-pick ${n === cur ? 'on' : ''}" data-n="${n}" role="button" tabindex="0" style="--tc:${sid ? SYM_COLOR[sid] : 'var(--line)'}"><i class="dot"></i><b>${n}</b>${sy ? `<span class="nm">${L(sy)}</span>` : `<span class="nm muted">${t('tm.noSym')}</span>`}<button class="x" data-del="${n}" aria-label="${t('tm.remove')} ${n}">${ic('x')}</button></span>`; }).join('');
+    const list = [...picks].map(([n, set]) => { const ids = [...set]; return `<span class="tm-pick ${n === cur ? 'on' : ''}" data-n="${n}" role="button" tabindex="0" style="--tc:${ids.length ? SYM_COLOR[ids[0]] : 'var(--line)'}">${ids.length ? ids.map(id => `<i class="dot" style="--tc:${SYM_COLOR[id]}"></i>`).join('') : '<i class="dot"></i>'}<b>${n}</b>${ids.length ? `<span class="nm">${ids.map(id => L(symOf(id))).join(', ')}</span>` : `<span class="nm muted">${t('tm.noSym')}</span>`}<button class="x" data-del="${n}" aria-label="${t('tm.remove')} ${n}">${ic('x')}</button></span>`; }).join('');
     p.innerHTML = `
       <span class="eyebrow">${cur ? `${t('tm.tooth')} ${cur}` : t('tm.none')}</span>
       <div class="sel-label">${cur ? type : '—'}${cur ? `<div style="font:500 .9rem var(--font);color:var(--muted);margin-top:6px">${jaw}</div>` : ''}</div>
       ${picks.size ? `<div><div style="font-weight:700;margin-bottom:10px">${t('tm.picked')} · ${picks.size}</div><div class="tm-picks">${list}</div><small class="tm-hint">${t('tm.addMore')}</small></div>` : ''}
-      <div><div style="font-weight:700;margin-bottom:10px">${cur ? `${t('tm.askTooth')} ${cur}?` : t('tm.ask')}</div>
-        <div class="chips">${N.SYMPTOMS.map(s => `<button class="chip ${curSym === s.id ? 'on' : ''}" data-s="${s.id}" style="--tc:${SYM_COLOR[s.id]}" ${cur ? '' : 'disabled'}><i class="dot"></i>${ic(s.icon)}${L(s)}</button>`).join('')}</div></div>
+      <div><div style="font-weight:700;margin-bottom:10px">${cur ? `${t('tm.askTooth')} ${cur}?` : t('tm.ask')}${cur ? ` <span style="font-weight:500;color:var(--muted);font-size:.85rem">${t('tm.multi')}</span>` : ''}</div>
+        <div class="chips">${N.SYMPTOMS.map(s => `<button class="chip ${curSym.has(s.id) ? 'on' : ''}" aria-pressed="${curSym.has(s.id)}" data-s="${s.id}" style="--tc:${SYM_COLOR[s.id]}" ${cur ? '' : 'disabled'}><i class="dot"></i>${ic(s.icon)}${L(s)}</button>`).join('')}</div></div>
       <div><div style="font-weight:700;margin-bottom:10px">${t('tm.reco')}</div>
         <div class="reco">${reco || `<div class="empty">${picks.size ? t('tm.pickSym') : t('tm.pick')}</div>`}</div></div>
       <div class="tm-foot">
         <small style="color:var(--muted)">${t('tm.note')}</small>
         ${picks.size ? `<button class="btn btn-ghost btn-sm" id="tmReset">${ic('rotate-ccw')}${t('tm.reset')}</button>` : ''}
       </div>`;
-    p.querySelectorAll('.chips .chip').forEach(c => c.onclick = () => { if (!cur) return; picks.set(cur, picks.get(cur) === c.dataset.s ? null : c.dataset.s); panel(); });
+    p.querySelectorAll('.chips .chip').forEach(c => c.onclick = () => { if (!cur) return; const set = picks.get(cur); set.has(c.dataset.s) ? set.delete(c.dataset.s) : set.add(c.dataset.s); panel(); });
     p.querySelectorAll('.tm-pick').forEach(el => {
       const go = () => { cur = +el.dataset.n; panel(); };
       el.onclick = e => { if (e.target.closest('.x')) return; go(); };
