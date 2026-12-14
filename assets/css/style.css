@@ -627,3 +627,70 @@ main::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events
 .mbar{ display:none; position:fixed; left:12px; right:12px; bottom:12px; z-index:140; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 18px; border-radius:20px; background:var(--ink); color:var(--bg); box-shadow:var(--shadow); }
 .mbar b{ font:600 1.3rem var(--font-d); display:block; }
 .mbar small{ opacity:.7; }
+
+/* ---------- adaptive fixes for all screen sizes ---------- */
+html, body{ max-width:100%; overflow-x:clip; }
+h1, h2, h3{ overflow-wrap:break-word; }
+.stat b{ font-size:clamp(1.6rem, 7.2vw, 3.4rem); white-space:nowrap; }
+.stat span{ display:block; overflow-wrap:break-word; }
+@media (max-width:760px){
+  /* doctors: label above, chips scroll on their own row */
+  body[data-page="doctors"] .filters{ flex-wrap:wrap; overflow:visible; margin-inline:0; padding:0; gap:10px; }
+  body[data-page="doctors"] .filters > span{ flex:1 0 100%; }
+  #docFilter{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-20px; padding:4px 20px 8px; width:calc(100% + 40px); }
+  #docFilter::-webkit-scrollbar{ display:none; }
+  #docFilter .chip{ flex:none; white-space:nowrap; }
+  /* prices calculator */
+  .calc{ padding:22px 18px; gap:14px; }
+  .calc .total{ font-size:2.4rem; }
+  .calc .btn{ white-space:normal; text-align:center; line-height:1.25; }
+  .calc .btn-sm{ padding:10px 12px; gap:6px; }
+  /* buttons never wider than the screen */
+  .btn{ max-width:100%; }
+  .tm-svg{ width:100%; height:auto; }
+}
+@media (max-width:400px){
+  .container{ width:min(100% - 28px, var(--container)); }
+  section{ padding:46px 0; }
+  .stats{ gap:10px; }
+  .stat{ padding:16px 14px; border-radius:20px; }
+  .stat span{ font-size:.8rem; }
+  .card, .cta{ border-radius:22px; }
+  .svc{ padding:20px; min-height:250px; }
+  .svc-ic{ width:46px; height:46px; border-radius:14px; }
+  .svc-go{ width:40px; height:40px; }
+  .pick-grid{ grid-template-columns:1fr; }
+  .slots{ grid-template-columns:repeat(3,1fr); }
+  .hours div{ font-size:.8rem; padding:6px; }
+  .foot-grid{ grid-template-columns:1fr; }
+  .brand-title .bt-sub{ letter-spacing:.4em; }
+  .nav{ padding:6px 6px 6px 10px; gap:6px; }
+  .logo{ font-size:.85rem; gap:8px; }
+  .icon-btn{ width:36px; height:36px; }
+  .lang-switch button{ padding:5px 7px; font-size:.75rem; }
+  #docFilter, .filters{ margin-inline:-14px; padding-inline:14px; }
+  body[data-page="doctors"] .filters{ margin-inline:0; padding-inline:0; }
+}
+/* tablets: 2-column layouts instead of cramped desktop grids */
+@media (min-width:761px) and (max-width:1024px){
+  .hero-grid{ gap:28px; }
+  .tm-wrap{ grid-template-columns:1fr; }
+}
+/* landscape phones: keep the hero readable */
+@media (max-height:500px) and (orientation:landscape){
+  .hero-photo{ aspect-ratio:16/9; }
+  .brand-title .bt-main{ font-size:clamp(3rem, 10vw, 6rem); }
+}
+.calc li > *:last-child{ white-space:nowrap; }
+@media (max-width:760px){ body[data-page="prices"] .to-top{ bottom:90px; } }
+@media (min-width:641px) and (max-width:980px){ .svc.wide{ grid-column:span 12; min-height:300px; } }
+/* compact header for small laptops / landscape tablets */
+@media (min-width:981px) and (max-width:1180px){
+  .nav{ gap:10px; padding-left:16px; }
+  .logo small, .kbd, #a11yBtn{ display:none; }
+  .nav-links a{ padding:9px 10px; font-size:.88rem; }
+  .nav .btn-book{ padding:10px 14px; }
+
+}
+@media (max-width:960px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:1340px){ .hero .fc-2{ right:8px; } }
