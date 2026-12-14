@@ -11,7 +11,18 @@
   /* ---------------- language ---------------- */
   let lang = store.get('nova_lang', (navigator.language || 'ru').startsWith('ru') ? 'ru' : 'en');
   const urlLang = new URLSearchParams(location.search).get('lang');
-  if (urlLang === 'ru' || urlLang === 'en') lang = urlLang;
+  if (urlLang === 'ru' || urlLang === 'en') { lang = urlLang; store.set('nova_lang', lang); }
+  // carry the chosen language across pages, even where localStorage doesn't persist (file://, private mode)
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (!/^[\w./-]+\.html([?#].*)?$/.test(href)) return;
+    const u = new URL(href, location.href);
+    u.searchParams.set('lang', lang);
+    a.href = u.href;
+  }, true);
+  window.addEventListener('storage', e => { if (e.key === 'nova_lang' && (e.newValue === 'ru' || e.newValue === 'en') && e.newValue !== lang) setLang(e.newValue); });
   const t = (k) => (D[k] ? D[k][lang] : k);
   const L = (o, i) => (i === undefined ? o[lang] : o[lang][i]);
   function applyI18n(root = document) {
