@@ -75,6 +75,7 @@ window.I18N = {
   'tm.left': { ru: 'Левая', en: 'Left' },
   'tm.side': { ru: 'сторона пациента', en: 'patient side' },
   'tm.multi': { ru: '— можно выбрать несколько', en: '— pick as many as apply' },
+  'tm.scroll': { ru: 'Листайте вниз', en: 'Scroll down' },
   'tm.teeth': { ru: 'Зубы', en: 'Teeth' },
   'tm.picked': { ru: 'Выбранные зубы', en: 'Selected teeth' },
   'tm.addMore': { ru: 'Нажмите другой зуб на схеме, чтобы добавить его. Повторное нажатие убирает зуб.', en: 'Tap another tooth on the chart to add it. Tap it again to remove it.' },

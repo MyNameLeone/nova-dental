@@ -98,7 +98,8 @@ window.PAGE = (function () {
       <div class="tm-foot">
         <small style="color:var(--muted)">${t('tm.note')}</small>
         ${picks.size ? `<button class="btn btn-ghost btn-sm" id="tmReset">${ic('rotate-ccw')}${t('tm.reset')}</button>` : ''}
-      </div>`;
+      </div>
+      <div class="tm-more" aria-hidden="true"><button type="button" tabindex="-1">${ic('chevrons-down')}${t('tm.scroll')}</button></div>`;
     p.querySelectorAll('.chips .chip').forEach(c => c.onclick = () => { if (!cur) return; const set = picks.get(cur); set.has(c.dataset.s) ? set.delete(c.dataset.s) : set.add(c.dataset.s); panel(); });
     p.querySelectorAll('.tm-pick').forEach(el => {
       const go = () => { cur = +el.dataset.n; panel(); };
@@ -109,6 +110,19 @@ window.PAGE = (function () {
     const r = document.getElementById('tmReset');
     if (r) r.onclick = () => { picks.clear(); cur = null; panel(); };
     A.icons();
+    scrollHint();
+  }
+
+  function scrollHint() {
+    const p = document.getElementById('tmPanel');
+    const upd = () => p.classList.toggle('can-scroll', p.scrollHeight - p.scrollTop - p.clientHeight > 12);
+    if (!p.dataset.hint) {
+      p.dataset.hint = 1;
+      p.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      p.addEventListener('click', e => { if (e.target.closest('.tm-more button')) p.scrollBy({ top: p.clientHeight * 0.6, behavior: 'smooth' }); });
+    }
+    requestAnimationFrame(upd);
   }
 
   function beforeAfter() {

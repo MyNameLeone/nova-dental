@@ -759,3 +759,14 @@ main > section:first-child > .aurora{ top:-160px; }
 @media (max-width:900px){
   .tm-wrap{ grid-template-rows:auto clamp(460px,72svh,620px); }
 }
+
+/* "scroll down" hint inside the tooth panel */
+.tm-more{ position:sticky; bottom:0; height:0; margin-top:-18px; pointer-events:none; z-index:2; }
+.tm-more::before{ content:""; position:absolute; left:calc(-1 * clamp(22px,3vw,36px)); right:calc(-1 * clamp(22px,3vw,36px)); bottom:calc(-1 * clamp(22px,3vw,36px)); height:110px; background:linear-gradient(to bottom, transparent, var(--surface) 75%); opacity:0; transition:opacity .3s; }
+.tm-more button{ position:absolute; left:50%; bottom:0; transform:translate(-50%,8px); display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:700; font-size:.8rem; box-shadow:var(--shadow); opacity:0; transition:opacity .3s, transform .3s; white-space:nowrap; }
+.tm-more button svg{ width:16px; height:16px; animation:tm-bob 1.4s ease-in-out infinite; }
+.tm-panel.can-scroll .tm-more::before{ opacity:1; }
+.tm-panel.can-scroll .tm-more button{ opacity:1; transform:translate(-50%,0); pointer-events:auto; cursor:pointer; }
+@keyframes tm-bob{ 50%{ transform:translateY(3px); } }
+@media (max-width:760px){ .tm-more::before{ left:-20px; right:-20px; bottom:-20px; } }
+@media (prefers-reduced-motion:reduce){ .tm-more button svg{ animation:none; } }
