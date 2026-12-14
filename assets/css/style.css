@@ -749,3 +749,13 @@ main > section:first-child > .aurora{ top:-160px; }
 .tooth text{ font:800 8.5px var(--font); fill:var(--ink-2); }
 .tooth.sel text{ fill:var(--ink); }
 .tooth.has text{ fill:#0b1416; }
+
+/* tooth map panel keeps a fixed size; its content scrolls inside */
+.tm-panel{ contain:size; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+.tm-panel::-webkit-scrollbar{ width:6px; }
+.tm-panel::-webkit-scrollbar-thumb{ background:var(--line); border-radius:6px; }
+.tm-wrap{ grid-template-rows:clamp(560px,76vh,700px); }
+.tm-stage{ min-height:0; }
+@media (max-width:900px){
+  .tm-wrap{ grid-template-rows:auto clamp(460px,72svh,620px); }
+}
