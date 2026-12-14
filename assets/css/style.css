@@ -713,3 +713,8 @@ h1, h2, h3{ overflow-wrap:break-word; }
 .tm-svg, .tooth{ -webkit-tap-highlight-color:transparent; }
 .tooth:focus, .tooth:focus-visible{ outline:none; }
 .tooth:focus-visible path{ stroke:var(--accent); stroke-width:2.4; }
+/* tooth panel footer: hint + reset button wrap instead of overflowing */
+.tm-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px 14px; margin-top:auto; flex-wrap:wrap; }
+.tm-foot small{ flex:1 1 180px; min-width:0; }
+.tm-foot .btn{ flex:none; }
+@media (max-width:760px){ .tm-foot .btn{ width:100%; } }

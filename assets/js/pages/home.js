@@ -60,7 +60,7 @@ window.PAGE = (function () {
         <div class="chips">${N.SYMPTOMS.map(s => `<button class="chip ${sym === s.id ? 'on' : ''}" data-s="${s.id}">${ic(s.icon)}${L(s)}</button>`).join('')}</div></div>
       <div><div style="font-weight:700;margin-bottom:10px">${t('tm.reco')}</div>
         <div class="reco">${reco || `<div class="empty">${tooth ? t('tm.pickSym') : t('tm.pick')}</div>`}</div></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto">
+      <div class="tm-foot">
         <small style="color:var(--muted)">${t('tm.note')}</small>
         ${tooth || sym ? `<button class="btn btn-ghost btn-sm" id="tmReset">${ic('rotate-ccw')}${t('tm.reset')}</button>` : ''}
       </div>`;
