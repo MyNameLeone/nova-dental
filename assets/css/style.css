@@ -694,3 +694,22 @@ h1, h2, h3{ overflow-wrap:break-word; }
 }
 @media (max-width:960px){ .stats{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:1340px){ .hero .fc-2{ right:8px; } }
+/* booking on phones: plain step numbers, buttons that fit */
+@media (max-width:760px){
+  .steps-nav{ background:none; border:0; box-shadow:none; padding:0; gap:0; margin-bottom:6px; }
+  .steps-nav::before{ display:none; }
+  .steps-nav button{ justify-content:center; padding:6px 0; background:none !important; }
+  .book-nav{ gap:8px; }
+  .book-nav .btn{ flex:1 1 0; min-width:0; padding:14px 12px; gap:8px; font-size:.9rem; }
+  .book-nav .btn > span:not(.arr){ white-space:normal; line-height:1.2; text-align:center; }
+  .book-nav .btn .arr{ flex:none; }
+  .book-nav #bBack{ flex:0 0 auto; }
+}
+@media (max-width:380px){
+  .book-nav #bBack{ font-size:0; gap:0; padding:14px; }
+  .book-nav #bBack svg{ font-size:1rem; }
+}
+/* tooth map: no focus box / tap highlight around the selected tooth */
+.tm-svg, .tooth{ -webkit-tap-highlight-color:transparent; }
+.tooth:focus, .tooth:focus-visible{ outline:none; }
+.tooth:focus-visible path{ stroke:var(--accent); stroke-width:2.4; }
